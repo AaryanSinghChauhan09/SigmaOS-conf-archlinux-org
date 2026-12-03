@@ -1,6 +1,6 @@
 # SigmaOS-conf-archlinux-org
 
-SigmaOS conf-archlinux-org component (Arch Linux inspired)
+SigmaOS conf-archlinux-org component (SigmaOS inspired)
 
 - **Category:** Messaging
 - **Engine:** messaging

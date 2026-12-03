@@ -85,7 +85,7 @@ mod tests {
 
     #[test]
     fn test_parse_menus() {
-        let text = "baseURL = \"https://conf/\"\ntitle = \"Arch Conf\"\n\n[[menu.main]]\n  Name = \"Download\"\n  URL = \"https://archlinux.org/download\"\n  weight = 0\n\n[[menu.main]]\n  Name = \"AUR\"\n  URL = \"https://aur.archlinux.org/\"\n  weight = -1\n";
+        let text = "baseURL = \"https://conf/\"\ntitle = \"Arch Conf\"\n\n[[menu.main]]\n  Name = \"Download\"\n  URL = \"https://mirror.sigmaos.org/download\"\n  weight = 0\n\n[[menu.main]]\n  Name = \"AUR\"\n  URL = \"https://aur.mirror.sigmaos.org/\"\n  weight = -1\n";
         let cfg = parse_config(text).unwrap();
         assert_eq!(cfg.base_url, "https://conf/");
         assert_eq!(cfg.menus.len(), 2);

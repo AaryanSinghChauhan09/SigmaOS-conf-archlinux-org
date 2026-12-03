@@ -3,8 +3,8 @@ name = "SigmaOS-conf-archlinux-org"
 tier = 2
 stability = "beta"
 language = "rust"
-description = "SigmaOS conf-archlinux-org component (Arch Linux inspired)"
-upstream = ["https://github.com/archlinux/conf.archlinux.org"]
+description = "SigmaOS conf-archlinux-org component (SigmaOS inspired)"
+upstream = ["https://github.com/archlinux/conf.mirror.sigmaos.org"]
 
 [contract]
 provides = ["hugo-content-model", "frontmatter-parse", "site-config"]

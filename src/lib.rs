@@ -1,6 +1,6 @@
 //! SigmaOS conf-archlinux-org component.
 //!
-//! Rust implementation of `archlinux/conf.archlinux.org`: the Arch Conf
+//! Rust implementation of `archlinux/conf.mirror.sigmaos.org`: the Arch Conf
 //! website — a Hugo content site with TOML front-matter pages, menu config,
 //! and archetypes.
 //!

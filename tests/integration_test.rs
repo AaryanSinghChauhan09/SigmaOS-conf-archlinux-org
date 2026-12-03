@@ -7,7 +7,7 @@ fn test_full_site_model() {
     let dir = tempfile::tempdir().unwrap();
     // config.toml
     std::fs::write(dir.path().join("config.toml"),
-        "baseURL = \"https://conf.archlinux.org/\"\ntitle = \"Arch Conf\"\ntheme = \"arch\"\n\n[[menu.main]]\n  Name = \"Download\"\n  URL = \"https://archlinux.org/download\"\n  weight = 0\n").unwrap();
+        "baseURL = \"https://conf.mirror.sigmaos.org/\"\ntitle = \"Arch Conf\"\ntheme = \"arch\"\n\n[[menu.main]]\n  Name = \"Download\"\n  URL = \"https://mirror.sigmaos.org/download\"\n  weight = 0\n").unwrap();
     // content
     let pages = dir.path().join("content/pages");
     std::fs::create_dir_all(&pages).unwrap();

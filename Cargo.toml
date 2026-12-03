@@ -2,7 +2,7 @@
 name = "SigmaOS-conf-archlinux-org"
 version = "0.1.0"
 edition = "2021"
-license = "Apache-2.0"
+license = "GPL-3.0-or-later"
 description = "SigmaOS conf_archlinux_org component"
 
 [lib]
