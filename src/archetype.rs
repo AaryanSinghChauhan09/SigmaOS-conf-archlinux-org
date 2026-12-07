@@ -27,11 +27,12 @@ pub fn load_archetype(archetypes_dir: &Path, name: &str) -> Result<Archetype, cr
         .and_then(|s| s.to_str())
         .unwrap_or("default")
         .to_string();
-    let fm = crate::frontmatter::parse_front_matter(&text)
-        .unwrap_or_else(|_| crate::frontmatter::FrontMatter {
+    let fm = crate::frontmatter::parse_front_matter(&text).unwrap_or_else(|_| {
+        crate::frontmatter::FrontMatter {
             fields: vec![],
             body: text.clone(),
-        });
+        }
+    });
     Ok(Archetype {
         name: fm_name,
         fields: fm.fields,
@@ -60,6 +61,9 @@ mod tests {
 impl Archetype {
     /// Get a front-matter field value.
     pub fn get(&self, key: &str) -> Option<&str> {
-        self.fields.iter().find(|(k, _)| k == key).map(|(_, v)| v.as_str())
+        self.fields
+            .iter()
+            .find(|(k, _)| k == key)
+            .map(|(_, v)| v.as_str())
     }
 }

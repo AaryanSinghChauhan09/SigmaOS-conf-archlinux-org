@@ -32,7 +32,12 @@ pub struct SiteConfig {
 pub fn parse_config(text: &str) -> Result<SiteConfig, ConfError> {
     let mut cfg = SiteConfig::default();
     let mut in_menu = false;
-    let mut cur = MenuItem { name: String::new(), url: String::new(), title: String::new(), weight: 0 };
+    let mut cur = MenuItem {
+        name: String::new(),
+        url: String::new(),
+        title: String::new(),
+        weight: 0,
+    };
     let mut flush = |cfg: &mut SiteConfig, cur: &mut MenuItem| {
         if !cur.name.is_empty() || !cur.url.is_empty() {
             cfg.menus.push(MenuItem {
@@ -56,7 +61,9 @@ pub fn parse_config(text: &str) -> Result<SiteConfig, ConfError> {
             in_menu = false;
             continue;
         }
-        let Some((k, v)) = line.split_once('=') else { continue };
+        let Some((k, v)) = line.split_once('=') else {
+            continue;
+        };
         let (k, v) = (k.trim(), v.trim().trim_matches('"'));
         if in_menu {
             match k {

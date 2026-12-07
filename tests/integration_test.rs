@@ -1,6 +1,6 @@
 //! Integration tests for sigmaos-conf-archlinux-org.
 
-use conf_archlinux_org::{scan_content, parse_config, load_archetype, parse_front_matter};
+use conf_archlinux_org::{load_archetype, parse_config, parse_front_matter, scan_content};
 
 #[test]
 fn test_full_site_model() {
@@ -11,16 +11,25 @@ fn test_full_site_model() {
     // content
     let pages = dir.path().join("content/pages");
     std::fs::create_dir_all(&pages).unwrap();
-    std::fs::write(pages.join("about.md"), "---\ntitle: \"About Arch Conf\"\ndate: 2019-05-26T16:19:54+02:00\n---\nText.\n").unwrap();
+    std::fs::write(
+        pages.join("about.md"),
+        "---\ntitle: \"About Arch Conf\"\ndate: 2019-05-26T16:19:54+02:00\n---\nText.\n",
+    )
+    .unwrap();
     let notes = dir.path().join("content/notes/archconf2019");
     std::fs::create_dir_all(&notes).unwrap();
     std::fs::write(notes.join("main.md"), "---\ntitle: Main\n---\nNotes.\n").unwrap();
     // archetype
     let arch = dir.path().join("archetypes");
     std::fs::create_dir_all(&arch).unwrap();
-    std::fs::write(arch.join("default.md"), "---\ntitle: \"{{ .Name }}\"\n---\n").unwrap();
+    std::fs::write(
+        arch.join("default.md"),
+        "---\ntitle: \"{{ .Name }}\"\n---\n",
+    )
+    .unwrap();
 
-    let cfg = parse_config(&std::fs::read_to_string(dir.path().join("config.toml")).unwrap()).unwrap();
+    let cfg =
+        parse_config(&std::fs::read_to_string(dir.path().join("config.toml")).unwrap()).unwrap();
     assert_eq!(cfg.menus.len(), 1);
     assert_eq!(cfg.theme, "arch");
 

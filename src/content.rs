@@ -3,7 +3,7 @@
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
-use crate::frontmatter::{FrontMatter, parse_front_matter};
+use crate::frontmatter::{parse_front_matter, FrontMatter};
 use crate::ConfError;
 
 /// A content page (markdown file with front matter).
@@ -20,16 +20,13 @@ pub struct Page {
 impl Page {
     /// Page title (front-matter `title`, else filename stem).
     pub fn title(&self) -> String {
-        self.fm
-            .get("title")
-            .map(str::to_string)
-            .unwrap_or_else(|| {
-                Path::new(&self.rel_path)
-                    .file_stem()
-                    .and_then(|s| s.to_str())
-                    .unwrap_or("untitled")
-                    .to_string()
-            })
+        self.fm.get("title").map(str::to_string).unwrap_or_else(|| {
+            Path::new(&self.rel_path)
+                .file_stem()
+                .and_then(|s| s.to_str())
+                .unwrap_or("untitled")
+                .to_string()
+        })
     }
 
     /// Whether the page is a draft.
@@ -92,7 +89,11 @@ fn scan_dir(root: &Path, dir: &Path, idx: &mut ContentIndex) -> Result<(), ConfE
             });
             idx.pages.insert(
                 rel.clone(),
-                Page { rel_path: rel, section, fm },
+                Page {
+                    rel_path: rel,
+                    section,
+                    fm,
+                },
             );
         }
     }
@@ -117,8 +118,18 @@ mod tests {
     #[test]
     fn test_scan_content() {
         let dir = tempfile::tempdir().unwrap();
-        write_page(dir.path(), "pages/about.md", "title: About\ndate: 2019-05-26", "Body text");
-        write_page(dir.path(), "notes/s1/talk.md", "title: Talk\ndraft: true", "Draft");
+        write_page(
+            dir.path(),
+            "pages/about.md",
+            "title: About\ndate: 2019-05-26",
+            "Body text",
+        );
+        write_page(
+            dir.path(),
+            "notes/s1/talk.md",
+            "title: Talk\ndraft: true",
+            "Draft",
+        );
         write_page(dir.path(), "pages/schedule.md", "title: Schedule", "Sched");
         let idx = scan_content(dir.path()).unwrap();
         assert_eq!(idx.len(), 3);

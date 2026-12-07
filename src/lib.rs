@@ -17,8 +17,8 @@ pub mod content;
 pub mod error;
 pub mod frontmatter;
 
-pub use archetype::{Archetype, load_archetype};
-pub use config::{MenuItem, SiteConfig, parse_config};
-pub use content::{ContentIndex, Page, scan_content};
+pub use archetype::{load_archetype, Archetype};
+pub use config::{parse_config, MenuItem, SiteConfig};
+pub use content::{scan_content, ContentIndex, Page};
 pub use error::ConfError;
-pub use frontmatter::{FrontMatter, parse_front_matter};
+pub use frontmatter::{parse_front_matter, FrontMatter};
