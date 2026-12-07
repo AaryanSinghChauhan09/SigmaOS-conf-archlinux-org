@@ -40,6 +40,16 @@ pub fn load_archetype(archetypes_dir: &Path, name: &str) -> Result<Archetype, cr
     })
 }
 
+impl Archetype {
+    /// Get a front-matter field value.
+    pub fn get(&self, key: &str) -> Option<&str> {
+        self.fields
+            .iter()
+            .find(|(k, _)| k == key)
+            .map(|(_, v)| v.as_str())
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -55,15 +65,5 @@ mod tests {
         let a = load_archetype(dir.path(), "nonexistent").unwrap();
         assert_eq!(a.name, "default");
         assert_eq!(a.get("title").unwrap(), "{{ replace .Name \"mytitle\" }}");
-    }
-}
-
-impl Archetype {
-    /// Get a front-matter field value.
-    pub fn get(&self, key: &str) -> Option<&str> {
-        self.fields
-            .iter()
-            .find(|(k, _)| k == key)
-            .map(|(_, v)| v.as_str())
     }
 }

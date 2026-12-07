@@ -38,7 +38,7 @@ pub fn parse_config(text: &str) -> Result<SiteConfig, ConfError> {
         title: String::new(),
         weight: 0,
     };
-    let mut flush = |cfg: &mut SiteConfig, cur: &mut MenuItem| {
+    let flush = |cfg: &mut SiteConfig, cur: &mut MenuItem| {
         if !cur.name.is_empty() || !cur.url.is_empty() {
             cfg.menus.push(MenuItem {
                 name: std::mem::take(&mut cur.name),

@@ -60,6 +60,11 @@ impl ContentIndex {
     pub fn len(&self) -> usize {
         self.pages.len()
     }
+
+    /// Whether the index contains no pages.
+    pub fn is_empty(&self) -> bool {
+        self.pages.is_empty()
+    }
 }
 
 /// Scan `content/` recursively for `.md` files.
