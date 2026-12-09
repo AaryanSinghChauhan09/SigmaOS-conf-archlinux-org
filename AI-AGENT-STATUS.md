@@ -17,7 +17,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 ## Connection status
 
 - **Origin:** https://github.com/AaryanSinghChauhan09/SigmaOS-conf-archlinux-org.git
-- **Unpushed commits:** 5
+- **Unpushed commits:** 6
 - **Registry:** declared in COMPONENTS.toml
 - **Interconnect:** `tools-sigmaos.sh` present
 - **Provides:** hugo-content-model, frontmatter-parse, site-config
