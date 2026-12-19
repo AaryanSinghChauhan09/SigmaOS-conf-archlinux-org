@@ -1,6 +1,6 @@
 ---
 name: sigmaos-conf-archlinux-org-maintenance
-description: Maintain SigmaOS-conf-archlinux-org (system): SigmaOS conf-archlinux-org component (SigmaOS inspired)
+description: "Maintain SigmaOS-conf-archlinux-org (system): SigmaOS conf-archlinux-org component (SigmaOS inspired)"
 ---
 
 # SigmaOS-conf-archlinux-org Maintenance & Parity Skill
