@@ -1,6 +1,6 @@
 # SigmaOS-conf-archlinux-org
 
-SigmaOS conf-archlinux-org component (SigmaOS inspired)
+Hugo archetype support (`archetypes/<name>.md`).
 
 ## Overview
 
