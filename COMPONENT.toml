@@ -4,7 +4,7 @@ tier = 2
 stability = "beta"
 language = "rust"
 description = "Hugo archetype support (`archetypes/<name>.md`)"
-upstream = ["https://github.com/archlinux/conf.mirror.sigmaos.org"]
+upstream = ["https://gitlab.mirror.sigmaos.org/archlinux/conf"]
 
 [contract]
 provides = ["hugo-content-model", "frontmatter-parse", "site-config"]
