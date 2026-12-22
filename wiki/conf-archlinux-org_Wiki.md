@@ -4,7 +4,7 @@ SigmaOS conf-archlinux-org component (SigmaOS inspired)
 
 ## Component contract
 
-- **Provides:** hugo-content-model, frontmatter-parse, site-config
+- **Provides:** `hugo-content-model`, `frontmatter-parse`, `site-config`
 - **Maturity:** Implemented
 - **Language:** rust
 
