@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** SigmaOS conf-archlinux-org component (SigmaOS inspired)
+- **Description:** Hugo archetype support (`archetypes/<name>.md`)
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `SigmaOS-conf-archlinux-org` · Version `0.1.0` · Kind `messaging` · Category `Messaging`
 - **Declared Maturity:** `Implemented` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No
