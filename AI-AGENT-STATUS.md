@@ -20,7 +20,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Unpushed commits:** 0
 - **Registry:** declared in COMPONENTS.toml
 - **Interconnect:** `tools-sigmaos.sh` present
-- **Provides:** hugo-content-model, frontmatter-parse, site-config
+- **Provides:** `hugo-content-model`, `frontmatter-parse`, `site-config`
 - **Depends on:** —
 
 ## What's next
