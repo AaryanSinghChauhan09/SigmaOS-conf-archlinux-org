@@ -4,6 +4,7 @@ tier = 2
 stability = "beta"
 language = "rust"
 description = "Hugo archetype support (`archetypes/<name>.md`)"
+license = "GPL-3.0-or-later"
 upstream = ["https://gitlab.mirror.sigmaos.org/archlinux/conf"]
 
 [contract]
